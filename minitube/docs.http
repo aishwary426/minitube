@@ -1,0 +1,27 @@
+### Create S3 presigned URL
+POST http://localhost:3000/api/upload/create-url
+Content-Type: application/json
+
+{ "fileName": "test.mp4", "mimeType": "video/mp4", "size": 123456 }
+
+### Create video record
+POST http://localhost:3000/api/videos
+Content-Type: application/json
+
+{
+  "title": "Test",
+  "description": "desc",
+  "visibility": "public",
+  "storageProvider": "s3",
+  "objectKeyOrFileId": "user/123.mp4",
+  "sizeBytes": 123456
+}
+
+### List my videos
+GET http://localhost:3000/api/videos?query=test
+
+### Get metadata (public/unlisted or owner)
+GET http://localhost:3000/api/videos/VIDEO_ID
+
+### Delete video
+DELETE http://localhost:3000/api/videos/VIDEO_ID
